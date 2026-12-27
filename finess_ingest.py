@@ -74,7 +74,9 @@ CODE_CATEG = {"101": "soins", "355": "soins", "292": "soins", "365": "soins",
 NAF_TYPE = [("8690B", "laboratoire"), ("4773", "pharmacie"), ("8610", "soins"),
             ("8690", "soins"), ("8622", "soins"), ("871", "medico-social"),
             ("872", "medico-social"), ("873", "medico-social"),
-            ("8790", "medico-social"), ("8810", "medico-social")]
+            ("8790", "medico-social"), ("8810", "medico-social"),
+            # NAF 2025 (janvier 2027)
+            ("8691", "laboratoire"), ("869", "soins"), ("879", "medico-social")]
 
 
 def naf_hint(naf):

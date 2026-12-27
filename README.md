@@ -115,3 +115,11 @@ sur le meme fichier.
 SIRENE (INSEE), FINESS (ANS), BODACC (DILA), API Recherche d'entreprises
 (Etat) - Licence Ouverte / Etalab. Ce depot ne redistribue aucune donnee
 personnelle : emails generiques de structures uniquement.
+
+## Passage a la NAF 2025 (janvier 2027)
+
+`config.yml` reste ecrit en anciens codes (NAF rev. 2). A chaque collecte, `naf25.py`
+demande a l'API quelle liste elle comprend et convertit les codes si besoin
+(table `naf2025.json`, source Insee). Rien a faire le jour de la bascule.
+Securite : si la collecte nationale ramene moins de la moitie de la base en place,
+le workflow s'arrete en erreur et l'ancienne base est conservee.

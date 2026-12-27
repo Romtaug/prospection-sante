@@ -4,6 +4,8 @@ import re
 import unicodedata
 import yaml
 
+import naf25
+
 USER_AGENT = "prospection-sante/1.0 (base sante B2B; +voir mentions legales)"
 
 # Colonnes de la base (toutes les sources s'alignent dessus).
@@ -25,6 +27,9 @@ def naf_type_map(cfg):
     for typ, codes in (cfg.get("naf") or {}).items():
         for code in codes:
             m[code.replace(".", "").upper()] = typ
+    for typ, codes in naf25.convertir(cfg).items():      # memes metiers en NAF 2025
+        for code in codes:
+            m.setdefault(code.replace(".", "").upper(), typ)
     return m
 
 

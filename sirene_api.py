@@ -23,6 +23,8 @@ import time
 from common import (load_config, naf_type_map, all_departements,
                     clean_siret, siren_of, USER_AGENT, BASE_COLS)
 
+import naf25
+
 try:
     import requests
 except ImportError:
@@ -68,7 +70,7 @@ def parse_result(res, tmap):
     return {"siren": siren, "siret": siret,
             "nom": res.get("nom_raison_sociale") or res.get("nom_complet") or "",
             "type": typ, "naf": naf,
-            "libelle": res.get("libelle_activite_principale") or "",
+            "libelle": res.get("libelle_activite_principale") or naf25.libelle(naf),
             "commune": siege.get("libelle_commune") or "",
             "departement": dep, "telephone": "", "source": "sirene"}
 
@@ -119,9 +121,14 @@ def main():
     a = ap.parse_args()
 
     cfg = load_config(a.config)
+    if requests is None:
+        sys.exit("Le module 'requests' est requis (pip install requests).")
+    cfg = naf25.choisir_codes(cfg, requests.Session(), API, USER_AGENT)
     nafs = [c for codes in cfg["naf"].values() for c in codes]
     deps = a.departements or (cfg.get("departements") or all_departements())
     rows = collect(cfg, nafs, deps, a.sleep)
+    if not a.departements:
+        naf25.proteger_base(rows, "data/base_sante.csv")
     with open(a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=BASE_COLS)
         w.writeheader()
